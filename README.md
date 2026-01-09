@@ -10,7 +10,7 @@
 essence-core/
 ├── interview-project/     # 経営者インタビュー／鑑定連携
 ├── cursor-project/        # Cursor × GPT × 指示書系
-├── AssistantReports/     # レポート生成・分析系
+├── AssistantReports/      # レポート生成・分析系
 └── README.md             # このファイル
 ```
 
@@ -33,7 +33,18 @@ Points of You × ミラ（MIRA）プロジェクト。コーチングを再現�
 - 核となる思想：解釈しない、誘導しない、正解を与えない
 
 ### AssistantReports
-レポート生成・分析系のプロジェクト。
+レポート生成・分析系のプロジェクト。AI（Cursor / ChatGPT）と共に作った思考・構造・レポートを未来の自分と仲間に引き継ぐための保管庫。
+
+- **DropboxTree.txt**: Dropbox全体の構造メモ
+- **FolderStructure_Report.md**: 思考と情報の整理ルール
+- **Transformation_Report.md**: 思考・在り方・変容の記録
+- **TOMO_OS_Reports.md**: 私自身のOS（価値観・判断軸）
+- **GitHub_Link_Instructions.md**: GitHub連携手順
+
+使い方：
+- 思考が散らかったら、ここに戻る
+- AIと対話した成果物はここに保存する
+- 未来の自分が「迷わない」ための地図として使う
 
 ## 🌟 基本思想
 
