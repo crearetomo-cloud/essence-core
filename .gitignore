@@ -30,3 +30,5 @@ desktop.ini
 notes/
 personal/
 
+# Personal/Private files
+# client_sessions/  # 実際のクライアント情報が含まれる場合はコメントアウトを外す
