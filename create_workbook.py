@@ -182,6 +182,35 @@ for i in range(1, 16):
     set_border(ws2[f'C{row}'])
     row += 1
 
+# 短所・弱みの認識と活かし方
+row += 2
+ws2.merge_cells(f'A{row}:C{row}')
+ws2[f'A{row}'] = "短所・弱みの認識と活かし方"
+ws2[f'A{row}'].font = title_font
+ws2[f'A{row}'].alignment = Alignment(horizontal='center', vertical='center')
+
+row += 1
+for i in range(1, 4):
+    ws2.merge_cells(f'A{row}:C{row}')
+    ws2[f'A{row}'] = f"短所・弱み{i}:"
+    ws2[f'A{row}'].font = subtitle_font
+    row += 1
+    ws2[f'B{row}'] = "この短所がどのような場面で現れるか:"
+    ws2[f'B{row}'].font = Font(bold=True)
+    ws2.merge_cells(f'C{row}:C{row}')
+    ws2[f'C{row}'] = ""
+    row += 1
+    ws2[f'B{row}'] = "この短所を強みとして活かす方法:"
+    ws2[f'B{row}'].font = Font(bold=True)
+    ws2.merge_cells(f'C{row}:C{row}')
+    ws2[f'C{row}'] = ""
+    row += 1
+    ws2[f'B{row}'] = "この短所を補う方法:"
+    ws2[f'B{row}'].font = Font(bold=True)
+    ws2.merge_cells(f'C{row}:C{row}')
+    ws2[f'C{row}'] = ""
+    row += 2
+
 # ============================================
 # シート3: 100の質問
 # ============================================
@@ -490,6 +519,18 @@ action_items = [
     ("今月", "第2週", ""),
     ("今月", "第3週", ""),
     ("今月", "第4週", ""),
+    ("今年", "1月", ""),
+    ("今年", "2月", ""),
+    ("今年", "3月", ""),
+    ("今年", "4月", ""),
+    ("今年", "5月", ""),
+    ("今年", "6月", ""),
+    ("今年", "7月", ""),
+    ("今年", "8月", ""),
+    ("今年", "9月", ""),
+    ("今年", "10月", ""),
+    ("今年", "11月", ""),
+    ("今年", "12月", ""),
 ]
 
 row += 1
@@ -502,6 +543,84 @@ for period, item, action in action_items:
     set_border(ws5[f'C{row}'])
     ws5[f'C{row}'].alignment = Alignment(wrap_text=True, vertical='top')
     row += 1
+
+# リソースの整理
+row += 1
+ws5.merge_cells(f'A{row}:C{row}')
+ws5[f'A{row}'] = "リソースの整理"
+ws5[f'A{row}'].font = subtitle_font
+ws5[f'A{row}'].fill = PatternFill(start_color="D9E1F2", end_color="D9E1F2", fill_type="solid")
+
+row += 1
+ws5[f'A{row}'] = "カテゴリー"
+ws5[f'B{row}'] = "項目"
+ws5[f'C{row}'] = "内容"
+set_header_style(ws5[f'A{row}'])
+set_header_style(ws5[f'B{row}'])
+set_header_style(ws5[f'C{row}'])
+
+resource_items = [
+    ("必要なスキル・知識", "1", ""),
+    ("必要なスキル・知識", "2", ""),
+    ("必要なスキル・知識", "3", ""),
+    ("必要なスキル・知識", "4", ""),
+    ("必要なスキル・知識", "5", ""),
+    ("必要な人脈・ネットワーク", "1", ""),
+    ("必要な人脈・ネットワーク", "2", ""),
+    ("必要な人脈・ネットワーク", "3", ""),
+    ("必要な人脈・ネットワーク", "4", ""),
+    ("必要な人脈・ネットワーク", "5", ""),
+    ("必要な資金・リソース", "1", ""),
+    ("必要な資金・リソース", "2", ""),
+    ("必要な資金・リソース", "3", ""),
+    ("必要な資金・リソース", "4", ""),
+    ("必要な資金・リソース", "5", ""),
+    ("必要な環境・ツール", "1", ""),
+    ("必要な環境・ツール", "2", ""),
+    ("必要な環境・ツール", "3", ""),
+    ("必要な環境・ツール", "4", ""),
+    ("必要な環境・ツール", "5", ""),
+]
+
+row += 1
+for category, item, content in resource_items:
+    ws5[f'A{row}'] = category
+    ws5[f'B{row}'] = item
+    ws5[f'C{row}'] = content
+    set_border(ws5[f'A{row}'])
+    set_border(ws5[f'B{row}'])
+    set_border(ws5[f'C{row}'])
+    ws5[f'C{row}'].alignment = Alignment(wrap_text=True, vertical='top')
+    row += 1
+
+# 障害と対策
+row += 1
+ws5.merge_cells(f'A{row}:C{row}')
+ws5[f'A{row}'] = "障害と対策"
+ws5[f'A{row}'].font = subtitle_font
+ws5[f'A{row}'].fill = PatternFill(start_color="D9E1F2", end_color="D9E1F2", fill_type="solid")
+
+row += 1
+for i in range(1, 4):
+    ws5.merge_cells(f'A{row}:C{row}')
+    ws5[f'A{row}'] = f"予想される障害{i}:"
+    ws5[f'A{row}'].font = subtitle_font
+    row += 1
+    ws5[f'B{row}'] = "この障害が起きる可能性:"
+    ws5[f'B{row}'].font = Font(bold=True)
+    ws5.merge_cells(f'C{row}:C{row}')
+    ws5[f'C{row}'] = ""
+    row += 1
+    ws5[f'B{row}'] = "この障害を回避する方法:"
+    ws5[f'B{row}'].font = Font(bold=True)
+    ws5.merge_cells(f'C{row}:C{row}')
+    ws5[f'C{row}'] = ""
+    row += 1
+    ws5[f'B{row}'] = "この障害が起きた時の対処法:"
+    ws5[f'B{row}'].font = Font(bold=True)
+    ws5.merge_cells(f'C{row}:C{row}')
+    ws5[f'C{row}'] = ""
+    row += 2
 
 ws5.column_dimensions['A'].width = 15
 ws5.column_dimensions['B'].width = 20
@@ -616,6 +735,103 @@ for item, default in yearly_items:
 
 ws6.column_dimensions['A'].width = 25
 ws6.column_dimensions['B'].width = 60
+
+# 変化の記録
+row += 2
+ws6.merge_cells(f'A{row}:B{row}')
+ws6[f'A{row}'] = "変化の記録"
+ws6[f'A{row}'].font = title_font
+ws6[f'A{row}'].alignment = Alignment(horizontal='center', vertical='center')
+
+# 価値観の変化
+row += 2
+ws6.merge_cells(f'A{row}:B{row}')
+ws6[f'A{row}'] = "価値観の変化"
+ws6[f'A{row}'].font = subtitle_font
+ws6[f'A{row}'].fill = PatternFill(start_color="D9E1F2", end_color="D9E1F2", fill_type="solid")
+
+row += 1
+ws6[f'A{row}'] = "項目"
+ws6[f'B{row}'] = "内容"
+set_header_style(ws6[f'A{row}'])
+set_header_style(ws6[f'B{row}'])
+
+value_change_items = [
+    ("日付", ""),
+    ("以前の価値観", ""),
+    ("現在の価値観", ""),
+    ("変化の理由", ""),
+]
+
+row += 1
+for item, default in value_change_items:
+    ws6[f'A{row}'] = item
+    ws6[f'B{row}'] = default
+    ws6[f'A{row}'].font = Font(bold=True)
+    set_border(ws6[f'A{row}'])
+    set_border(ws6[f'B{row}'])
+    ws6[f'B{row}'].alignment = Alignment(wrap_text=True, vertical='top')
+    row += 1
+
+# 目標の変化
+row += 2
+ws6.merge_cells(f'A{row}:B{row}')
+ws6[f'A{row}'] = "目標の変化"
+ws6[f'A{row}'].font = subtitle_font
+ws6[f'A{row}'].fill = PatternFill(start_color="D9E1F2", end_color="D9E1F2", fill_type="solid")
+
+row += 1
+ws6[f'A{row}'] = "項目"
+ws6[f'B{row}'] = "内容"
+set_header_style(ws6[f'A{row}'])
+set_header_style(ws6[f'B{row}'])
+
+goal_change_items = [
+    ("日付", ""),
+    ("以前の目標", ""),
+    ("現在の目標", ""),
+    ("変化の理由", ""),
+]
+
+row += 1
+for item, default in goal_change_items:
+    ws6[f'A{row}'] = item
+    ws6[f'B{row}'] = default
+    ws6[f'A{row}'].font = Font(bold=True)
+    set_border(ws6[f'A{row}'])
+    set_border(ws6[f'B{row}'])
+    ws6[f'B{row}'].alignment = Alignment(wrap_text=True, vertical='top')
+    row += 1
+
+# 自己理解の深化
+row += 2
+ws6.merge_cells(f'A{row}:B{row}')
+ws6[f'A{row}'] = "自己理解の深化"
+ws6[f'A{row}'].font = subtitle_font
+ws6[f'A{row}'].fill = PatternFill(start_color="D9E1F2", end_color="D9E1F2", fill_type="solid")
+
+row += 1
+ws6[f'A{row}'] = "項目"
+ws6[f'B{row}'] = "内容"
+set_header_style(ws6[f'A{row}'])
+set_header_style(ws6[f'B{row}'])
+
+understanding_items = [
+    ("日付", ""),
+    ("新しく気づいたこと", ""),
+    ("深まった理解", ""),
+    ("次のステップ", ""),
+]
+
+row += 1
+for item, default in understanding_items:
+    ws6[f'A{row}'] = item
+    ws6[f'B{row}'] = default
+    ws6[f'A{row}'].font = Font(bold=True)
+    set_border(ws6[f'A{row}'])
+    set_border(ws6[f'B{row}'])
+    ws6[f'B{row}'].alignment = Alignment(wrap_text=True, vertical='top')
+    row += 1
 
 # ファイルを保存
 wb.save("オリジナル自己理解ワークブック.xlsx")
